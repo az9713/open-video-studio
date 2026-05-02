@@ -2,6 +2,10 @@
 
 A local-first studio for generating and comparing AI videos through OpenRouter video models.
 
+> **Based on** [tonbistudio/open-video-studio](https://github.com/tonbistudio/open-video-studio) — this fork adds 11 new features on top of the original. See [What's New](#whats-new) below.
+
+> **Watch the original build:** [I Built an Open-Source Local AI Video Studio for OpenRouter Models](https://www.youtube.com/watch?v=69uN_e3qhfw&t=33s) by tonbistudio.
+
 ## What Works
 
 - Save an OpenRouter API key locally.
@@ -22,6 +26,25 @@ A local-first studio for generating and comparing AI videos through OpenRouter v
 - Prompt history with favorites.
 - Save and load model presets.
 - Organize jobs into projects/folders.
+
+## What's New
+
+Features added in this fork on top of the original:
+
+| Feature | Description |
+|---------|-------------|
+| **Prompt enhancer** | Click ✨ Enhance to rewrite any rough prompt into a detailed cinematic prompt using Claude Haiku via OpenRouter |
+| **Frame chaining** | ↗ Chain extracts the last frame of a completed video as the first frame of a new generation — build multi-shot sequences |
+| **Reuse frame** | ↺ Reuse frame re-extracts the first frame for another attempt from the same starting image |
+| **Prompt history** | Every submitted prompt is saved and accessible from a dropdown; star favorites to pin them |
+| **Model presets** | Save named parameter sets (model + duration + resolution + aspect ratio) and load them in one click |
+| **Projects** | Assign jobs to named color-coded projects and filter the Jobs and Gallery tabs by project |
+| **Job search & filter** | Search jobs by prompt text or model name; filter by status or project |
+| **Bulk operations** | Multi-select jobs for bulk download or bulk delete |
+| **Drag-and-drop / paste upload** | Drop images or paste from clipboard directly into the frame upload zones |
+| **Spend tracking** | Settings tab shows actual costs by model, aggregated from completed job results |
+| **Credit balance** | Settings tab shows your current OpenRouter credit balance |
+| **Auto-download** | Optional setting to automatically save completed videos without a manual Download click |
 
 ## Run Locally
 
