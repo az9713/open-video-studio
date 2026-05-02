@@ -15,15 +15,18 @@ All persistent data is stored in the `.ovstudio/` directory at the project root.
 
 ## SQLite database
 
-`studio.sqlite` contains five tables:
+`studio.sqlite` contains eight tables:
 
 | Table | Contents |
 |-------|----------|
-| `settings` | Key-value store for app configuration (API key, output directory, poll interval, timeout, expensive confirmation flag) |
+| `settings` | Key-value store for app configuration (API key, output directory, poll interval, timeout, auto-download flag, etc.) |
 | `models_cache` | Cached OpenRouter model metadata from the last sync |
-| `jobs` | All generation jobs with payloads, statuses, responses, and video paths |
+| `jobs` | All generation jobs with payloads, statuses, responses, video paths, and project assignment |
 | `batches` | Batch records linking related jobs |
 | `assets` | Uploaded frame images (stored as both local file path and base64 data URL) |
+| `prompts` | Prompt history with use counts and favorites (up to 50 entries) |
+| `presets` | Named sets of saved generation parameters (model, duration, resolution, etc.) |
+| `projects` | Folder labels for organizing jobs, each with a display color |
 
 The database uses WAL journal mode for reliability. Node 22's built-in `node:sqlite` module is used — no native addon required.
 

@@ -169,3 +169,37 @@ Or update the `start` script in `package.json`:
 **Cause:** OpenRouter's pricing metadata for that model doesn't include enough information to calculate a cost estimate. The estimate confidence is `unknown`.
 
 **Fix:** This is expected for some models. Proceed with caution — check OpenRouter's pricing page for the model directly. The job will still be submitted successfully.
+
+---
+
+## "✨ Enhance" button returns an error
+
+**Symptom:** Clicking Enhance shows an error message like "OpenRouter API key is not configured" or "Request failed: 401".
+
+**Causes and fixes:**
+
+- **No API key saved:** Go to Settings, save your OpenRouter key, and try again.
+- **Key has no access to chat models:** The enhancer calls OpenRouter's chat completions endpoint (`/api/v1/chat/completions`) using `anthropic/claude-haiku-4-5`. Verify your key has access to text models on [openrouter.ai/keys](https://openrouter.ai/keys).
+- **Insufficient credits:** Video generation and text generation both draw from your OpenRouter balance. Check your balance in the Settings tab (credit balance display) or on the OpenRouter dashboard.
+
+---
+
+## Frame extraction produces a blank or broken image
+
+**Symptom:** After clicking **↗ Chain** or **↺ Reuse frame**, the First frame upload zone shows a file name but the Generate form produces an error or the frame appears black/empty.
+
+**Causes and fixes:**
+
+- **Video file was moved or deleted:** The chain buttons require the video to exist at its recorded local path. If you moved the file, re-download the job (click Save on the job card) before chaining.
+- **Codec not supported by the browser:** Some MP4 codecs are not decodable by Chrome's `<video>` element. Open the video file directly in Chrome (`File → Open`) to check. If it plays, extraction will work. If not, convert to H.264 using a tool like VLC or ffmpeg first.
+- **Video duration is 0:** If the job's video file is corrupt or incomplete, `video.duration` may be `NaN`. Re-download the job and try again.
+
+---
+
+## Projects dropdown is empty in the Generate form
+
+**Symptom:** The "Project (optional)" selector shows only "No project" even after creating projects.
+
+**Cause:** Projects are loaded on startup. If you created a project in another tab or browser window after the page loaded, the list won't refresh automatically.
+
+**Fix:** Click the **Refresh** button in the top-right corner. This calls `loadInitial()` which reloads projects, settings, models, and jobs.

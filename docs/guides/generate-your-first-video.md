@@ -86,6 +86,8 @@ Click **Gallery** to see all completed videos with their prompts and settings. F
 
 ## Next steps
 
+- **Enhance your prompt** — type a rough idea and click **✨ Enhance** to have Claude Haiku rewrite it with cinematic detail. See [Prompt enhancer](../concepts/prompt-enhancer.md).
+- **Chain a sequence** — once you have a completed downloaded video, click **↗ Chain** on its job card to extract the last frame and start a new generation from it. See [Frame chaining](../concepts/frame-chaining.md).
 - Try [image-to-video](../concepts/generation-modes.md) by uploading a first-frame image
 - Run a [batch job](../concepts/batch-jobs.md) to compare the same prompt across multiple models
 - Use the [Compare view](compare-models.md) to evaluate model quality side-by-side

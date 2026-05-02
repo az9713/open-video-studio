@@ -39,7 +39,7 @@ When the backend sanitizes parameters per-model, the effective values may differ
 
 When you click **Generate** in batch mode:
 
-1. The frontend calls `POST /api/batches` with the prompt, mode, model list, videos-per-model count, and per-model effective settings.
+1. The frontend calls `POST /api/batches` with the prompt, mode, model list, videos-per-model count, per-model effective settings, and an optional `projectId` if a project is selected in the Generate form.
 2. The backend creates a `batch` record in SQLite, then submits each job individually to OpenRouter.
 3. Each job is linked to the batch via `batch_id` and a `batch_index` (1, 2, 3, ...).
 4. The backend returns a batch status of `submitted`, `partial` (some jobs failed), or `failed` (all jobs failed).

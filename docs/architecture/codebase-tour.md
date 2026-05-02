@@ -13,7 +13,7 @@ server/
   index.js              ← Express app, request handlers, business logic
 
 src/
-  main.tsx              ← entire React frontend (~1530 lines, single file)
+  main.tsx              ← entire React frontend (~2150 lines, single file)
   styles.css            ← global CSS
 
 vite.config.ts          ← Vite + /api proxy config for dev mode
@@ -32,15 +32,20 @@ Runtime data lives in `.ovstudio/` at the project root (SQLite DB, uploaded asse
 
 **The SQLite choice:** Node 22's built-in `node:sqlite` module is used (`DatabaseSync` from `node:sqlite`) to avoid any native addon. This means `npm install` has zero native compilation steps, which is important for a tool that needs to work on any developer's machine without fuss. The trade-off is the experimental warning Node prints on startup — see [common issues](../troubleshooting/common-issues.md). The spec's rationale for choosing SQLite over JSON files is documented in [`openrouter-video-studio-spec.md`](../../openrouter-video-studio-spec.md#9-storage).
 
-**Schema (`db.js:17-71`):**
+**Schema (`db.js:17-100`):**
 
 | Table | Purpose |
 |-------|---------|
 | `settings` | Key-value store for all app configuration |
 | `models_cache` | OpenRouter model metadata from the last sync |
-| `jobs` | Every generation job — payload, status, response, result, local path |
+| `jobs` | Every generation job — payload, status, response, result, local path, project |
 | `batches` | Batch records linking related jobs |
 | `assets` | Uploaded frame images (base64 data URL + local file path) |
+| `prompts` | Prompt history with use counts and favorites |
+| `presets` | Named sets of saved generation parameters |
+| `projects` | Folder labels for organizing jobs |
+
+`jobs` also has a `project_id TEXT` column added via `ensureColumn` migration (not in the initial `CREATE TABLE`) — see the schema migration pattern below.
 
 **ID generation (`db.js:87-89`):**
 
@@ -105,9 +110,12 @@ DB column           → Client field
 ──────────────────────────────────
 openrouter_job_id   → openrouterJobId
 batch_id            → batchId
+batch_index         → batchIndex
 local_video_path    → localVideoPath
+project_id          → projectId
 created_at          → createdAt
-...
+updated_at          → updatedAt
+completed_at        → completedAt
 ```
 
 It also synthesizes `contentUrl`: if the job is `completed`, `contentUrl` is set to `/api/jobs/{id}/preview`; otherwise it is `null`. The frontend uses `contentUrl` directly as the `<video src>`.
@@ -153,7 +161,7 @@ The frontend always uses `/api/jobs/:id/preview` as the video `src`. After downl
 
 ## The frontend: `src/main.tsx`
 
-The entire frontend is one file (~1530 lines). This is intentional — it keeps the project approachable: one `import` for each external dependency, one place to look for any frontend behavior, and no module graph to navigate. The trade-off is that `main.tsx` cannot be tree-shaken by component, but for a local tool with no size budget, this is irrelevant.
+The entire frontend is one file (~2150 lines). This is intentional — it keeps the project approachable: one `import` for each external dependency, one place to look for any frontend behavior, and no module graph to navigate. The trade-off is that `main.tsx` cannot be tree-shaken by component, but for a local tool with no size budget, this is irrelevant.
 
 **Structure (top to bottom):**
 
