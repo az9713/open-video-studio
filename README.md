@@ -53,7 +53,7 @@ http://127.0.0.1:5173
 
 Runtime data is stored under `.ovstudio/`:
 
-- `studio.sqlite` for settings, model cache, jobs, and assets
+- `studio.sqlite` for settings, model cache, jobs, batches, assets, prompt history, presets, and projects
 - `assets/` for uploaded frame images
 - `outputs/` for downloaded videos unless changed in Settings
 
